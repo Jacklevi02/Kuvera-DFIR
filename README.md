@@ -128,7 +128,7 @@ open http://localhost:8080
 | [docs/TOOLCHAIN.md](./docs/TOOLCHAIN.md)                   | Which tools the project uses, where each version is pinned, how to add a tool       |
 | [docs/DEVELOPMENT-SETUP.md](./docs/DEVELOPMENT-SETUP.md)   | Clean-machine setup: mise, uv, Docker, first dev cluster, troubleshooting           |
 | [docs/TESTING.md](./docs/TESTING.md)                       | What each check covers, where it runs, what blocks a merge, what is by hand only    |
-| [Project roadmap](https://github.com/users/Jacklevi02/projects/4) | Sprint dates, goals, and Gantt: the GitHub Project's Roadmap view            |
+| [Project board](https://github.com/users/Jacklevi02/projects/4)   | One view per sprint, ticket status and priorities (sprints are undated)      |
 
 ### Prerequisites
 

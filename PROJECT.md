@@ -103,7 +103,7 @@ The stack is fixed. Each choice is deliberate. Contributors should not introduce
 - Multi-tenant by namespace; RBAC-aware.
 - Runs on any conformant Kubernetes distribution (EKS, GKE, AKS, k3s, OpenShift).
 
-## MVP scope (six 4-week sprints, 25 Oct 2026 – 10 Apr 2027)
+## MVP scope (Sprints 1–6)
 
 The MVP proves the core thesis: forensic evidence can be captured from a compromised pod in under 60 seconds with verifiable chain of custody.
 
@@ -130,19 +130,19 @@ The MVP proves the core thesis: forensic evidence can be captured from a comprom
 
 ## Go-to-market strategy
 
-**Phase 1 (months 0–6): open source core**
+**Phase 1: open source core**
 
 - Apache 2.0 license the sensor, operator, and basic analyzer, with the sensor's eBPF C code dual licensed as described under Licensing.
 - Content marketing: blog about Kubernetes forensics, present at KubeCon, contribute to Falco and Tracee communities.
 - Targets: 1,000 GitHub stars, an active community channel, 5 production users.
 
-**Phase 2 (months 6–12): commercial console**
+**Phase 2: commercial console**
 
 - Enterprise console: SSO/SAML, multi-cluster, compliance reports (DORA, SOC2, HIPAA), audit log, advanced timeline analytics.
 - Pricing: per-cluster or per-node, with self-hosted enterprise and managed cloud tiers.
 - Target customers: MDR providers, IR consultancies (Mandiant, Crowdstrike Services, regional firms), regulated enterprises (banks, healthcare, fintech).
 
-**Phase 3 (year 2+): integrations and ecosystem**
+**Phase 3: integrations and ecosystem**
 
 - SIEM integrations (Splunk, Elastic, Chronicle), SOAR platforms, ticketing.
 - Cloud-native expansion: serverless forensics (Lambda, Cloud Run), service-mesh forensics.

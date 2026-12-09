@@ -1,83 +1,84 @@
 # Kuvera Project Management
 
-This document describes how the Kuvera project is run on GitHub: the Project board schema, label taxonomy, sprint cadence, Definition of Done, and issue template index. It is the authoritative reference for project management conventions.
+This document describes how the Kuvera project is run on GitHub: the Project board schema, label taxonomy, how sprints work, Definition of Done, and issue template index. It is the authoritative reference for project management conventions.
 
-For the roadmap itself (sprint dates, goals, Gantt), see the [Kuvera GitHub Project](https://github.com/users/Jacklevi02/projects/4) Roadmap view and the [sprint milestones](https://github.com/Jacklevi02/Kuvera-DFIR/milestones).  
+For sprint goals and the tickets in each sprint, see the [sprint milestones](https://github.com/Jacklevi02/Kuvera-DFIR/milestones) and the per-sprint views on the [Kuvera GitHub Project](https://github.com/users/Jacklevi02/projects/4).  
 For coding conventions, see `CLAUDE.md`.  
 For how testing works, see [TESTING.md](./TESTING.md).  
 For product spec, see `PROJECT.md`.
 
 ## Source of truth
 
-- **Live ticket state, sprint membership, status, dates:** the [Kuvera GitHub Project](https://github.com/users/Jacklevi02/projects/4) (Project items are canonical).
-- **Sprint goals:** the sprint [milestones](https://github.com/Jacklevi02/Kuvera-DFIR/milestones) (one per sprint, due on the sprint's last day).
+- **Live ticket state and status:** the [Kuvera GitHub Project](https://github.com/users/Jacklevi02/projects/4) (Project items are canonical).
+- **Sprint goals and sprint membership:** the sprint [milestones](https://github.com/Jacklevi02/Kuvera-DFIR/milestones) (one per sprint, no due date). A ticket is in a sprint when its milestone is that sprint's milestone.
 - **Acceptance criteria:** each epic and task issue.
-- **Gantt:** the Project's Roadmap view, driven by each item's Start date and Target date.
 - **Coding conventions, architecture rules:** `CLAUDE.md` in this repo.
 - **Definition of Done, project conventions:** this file.
 
-If this file and the Project disagree on a date, the Project wins. If an issue and its milestone disagree on a sprint goal, the milestone wins.
+If an issue and its milestone disagree on a sprint goal, the milestone wins.
 
 ## Repository
 
 `Jacklevi02/Kuvera-DFIR` — monorepo containing sensor, operator, api, analyzer, console, deploy, and docs.
 
-## Sprint cadence
+## Sprints
 
-- Sprint length: 4 weeks (28 days).
-- Sprint week: Sunday to Saturday.
-- The next sprint starts the Sunday immediately following the previous sprint's Saturday.
-- MVP runs Sprint 1 through Sprint 6 (Sun 25 Oct 2026 – Sat 10 Apr 2027).
+Sprints are undated. Kuvera is built in spare time, so a sprint is a scope of work, not a block of calendar time.
 
-| Sprint   | Starts (Sunday) | Ends (Saturday) |
-| -------- | --------------- | --------------- |
-| Sprint 1 | 25 Oct 2026     | 21 Nov 2026     |
-| Sprint 2 | 22 Nov 2026     | 19 Dec 2026     |
-| Sprint 3 | 20 Dec 2026     | 16 Jan 2027     |
-| Sprint 4 | 17 Jan 2027     | 13 Feb 2027     |
-| Sprint 5 | 14 Feb 2027     | 13 Mar 2027     |
-| Sprint 6 | 14 Mar 2027     | 10 Apr 2027     |
+- A sprint is a milestone plus the tickets in it. It has no start date, end date or due date.
+- Sprints run in order. The next sprint starts when the previous one is closed (see [Sprint level](#sprint-level) under Definition of Done).
+- Each sprint has its own view on the Project, filtered by its milestone.
+- The MVP is Sprint 1 through Sprint 6.
+- Do not add due dates to sprint milestones, or date or iteration fields to the Project.
 
-These dates mirror the Project's `Sprint` iteration field and the milestone due dates. When the schedule moves, update all three together.
-
-- Sprint goals: see the [milestones](https://github.com/Jacklevi02/Kuvera-DFIR/milestones).
+| Sprint   | Milestone                                          |
+| -------- | -------------------------------------------------- |
+| Sprint 1 | Sprint 1 — Foundations & eBPF hello world          |
+| Sprint 2 | Sprint 2 — Sensor as DaemonSet + event pipeline    |
+| Sprint 3 | Sprint 3 — Operator skeleton + ForensicCapture CRD |
+| Sprint 4 | Sprint 4 — Real capture + chain of custody         |
+| Sprint 5 | Sprint 5 — API gateway + analyzer + timeline       |
+| Sprint 6 | Sprint 6 — Console + end-to-end MVP                |
 
 ## GitHub Project schema
 
-The project uses a single GitHub Project of type "Team" to support iterations and the Roadmap view.
+The project uses a single GitHub Project. Sprint membership comes from each issue's milestone, shown in the Project through the built-in Milestone field.
 
 ### Custom fields
 
 | Field                    | Type                     | Values                                                        |
 | ------------------------ | ------------------------ | ------------------------------------------------------------- |
 | Status                   | Single-select (built-in) | Backlog, Todo, In Progress, In Review, Done, Blocked          |
-| Sprint                   | Iteration                | Sprint 1, Sprint 2, Sprint 3, Sprint 4, Sprint 5, Sprint 6    |
+| Milestone                | Built-in                 | One per sprint: Sprint 1 to Sprint 6                          |
 | Component                | Single-select            | sensor, operator, api, analyzer, console, deploy, docs, infra |
 | Type                     | Single-select            | epic, feature, task, spike, chore, bug                        |
 | Estimate                 | Single-select            | 0.5d, 1d, 2d, 3d, 5d                                          |
-| Start date               | Date                     | —                                                             |
-| Target date              | Date                     | —                                                             |
 | Priority                 | Single-select            | P0, P1, P2                                                    |
 | Chain-of-custody touched | Boolean                  | true / false                                                  |
 
 ### Field usage rules
 
-- **Sprint** is an iteration field (not single-select) so the Roadmap view treats it natively and `@current` filters work.
+- **Milestone** is the sprint. There is no Sprint iteration field and no Start or Target date field, because sprints are undated.
 - **Component** and **Type** are duplicated as labels on the issue itself. This is intentional: labels are visible everywhere (issue lists, PRs, `gh issue list`); Project fields are only visible inside the Project. Claude Code filters from the CLI using labels.
 - **Estimate** uses fixed buckets to avoid spurious precision. If a ticket is bigger than 5d, split it.
-- **Start date** and **Target date** are required for the Roadmap view to render a Gantt-equivalent.
 - **Chain-of-custody touched** is duplicated as the `chain-of-custody` label and triggers extra review per `CLAUDE.md` rule 4.
 
 ### Views
 
-| View                   | Layout  | Grouping  | Filter                          | Sort           |
-| ---------------------- | ------- | --------- | ------------------------------- | -------------- |
-| Current Sprint         | Board   | Status    | Sprint = @current               | Priority asc   |
-| Roadmap                | Roadmap | Component | —                               | Start date asc |
-| All Epics              | Table   | Sprint    | Type = epic                     | Sprint asc     |
-| By Component           | Board   | Component | Sprint = @current               | —              |
-| Backlog                | Table   | Component | Sprint is empty                 | Priority asc   |
-| Chain-of-Custody Watch | Table   | Sprint    | Chain-of-custody touched = true | Sprint asc     |
+One view per sprint, in sprint order, followed by the cross-sprint views.
+
+| View                   | Layout | Grouping  | Filter                                                           | Sort          |
+| ---------------------- | ------ | --------- | ---------------------------------------------------------------- | ------------- |
+| Sprint 1               | Board  | Status    | `milestone:"Sprint 1 — Foundations & eBPF hello world"`          | Priority asc  |
+| Sprint 2               | Board  | Status    | `milestone:"Sprint 2 — Sensor as DaemonSet + event pipeline"`    | Priority asc  |
+| Sprint 3               | Board  | Status    | `milestone:"Sprint 3 — Operator skeleton + ForensicCapture CRD"` | Priority asc  |
+| Sprint 4               | Board  | Status    | `milestone:"Sprint 4 — Real capture + chain of custody"`         | Priority asc  |
+| Sprint 5               | Board  | Status    | `milestone:"Sprint 5 — API gateway + analyzer + timeline"`       | Priority asc  |
+| Sprint 6               | Board  | Status    | `milestone:"Sprint 6 — Console + end-to-end MVP"`                | Priority asc  |
+| All Epics              | Table  | Milestone | Type = epic                                                      | Milestone asc |
+| By Component           | Board  | Component | `is:open`                                                        | —             |
+| Backlog                | Table  | Component | `no:milestone`                                                   | Priority asc  |
+| Chain-of-Custody Watch | Table  | Milestone | Chain-of-custody touched = true                                  | Milestone asc |
 
 ## Label taxonomy
 
@@ -166,7 +167,7 @@ A sprint is closed when:
    - **What works end-to-end** — bullet list of demoable flows, or "infrastructure-only sprint, no user-visible output" if applicable.
    - **What was punted** — tickets moved to a later sprint and why.
    - **Screencast or terminal recording** — link, where it makes sense.
-4. The Roadmap view is reviewed for dependency drift into the next sprint.
+4. The next sprint's view is checked for tickets that depend on anything punted from this sprint.
 5. Any new `chain-of-custody`-labelled tickets are reviewed against `CLAUDE.md` rule 4.
 
 ## Workflow conventions
